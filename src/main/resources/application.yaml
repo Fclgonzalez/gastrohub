@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: gastrohub
+  datasource:
+    url: jdbc:mysql://localhost/gastro_hub?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  profiles:
+    active: docker
+  sql:
+    init:
+      mode: always
+server:
+  servlet:
+    context-path: /gastrohub
+
+jwt:
+  secret: secretKeyForJWTGeneration
+  expiration: 10
+
+logging:
+  level:
+    org.springframework.orm.jpa: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.flywaydb: DEBUG
